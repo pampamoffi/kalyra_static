@@ -28,35 +28,11 @@ export const links: Route.LinksFunction = () => [
 	},
 ];
 
-/**
- * Publishes the site's public origin, which `seo()` reads to build canonical and
- * `og:url` tags, and advertises the sitemap (and llms.txt, when AI readiness is
- * on) to crawlers that read response headers rather than HTML.
- *
- * Expose the canonical origin to route metadata and advertise the text resources.
- */
+/** Expose the canonical origin to route metadata during pre-rendering. */
 export function loader({ request }: Route.LoaderArgs) {
 	const origin = siteOrigin(request);
 
-	return data(
-		{ origin },
-		{
-			headers: {
-				Link: [
-					`<${origin}/sitemap.xml>; rel="sitemap"; type="application/xml"`,
-					`<${origin}/llms.txt>; rel="describedby"; type="text/plain"`,
-				].join(', '),
-			},
-		},
-	);
-}
-
-/**
- * A page route that exports `headers` replaces this one, so merge `parentHeaders`
- * there rather than returning only that route's own headers.
- */
-export function headers({ loaderHeaders }: Route.HeadersArgs) {
-	return loaderHeaders;
+	return data({ origin });
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {

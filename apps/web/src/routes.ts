@@ -11,6 +11,4 @@ export default [
 	route('sitemap.xml', 'routes/sitemap.xml.ts'),
 	route('robots.txt', 'routes/robots.txt.ts'),
 	route('llms.txt', 'routes/generated-llms.txt.ts'),
-	route('api/health', 'routes/api.health.ts'),
-	route('api/*', 'routes/api.$.ts'),
 ] satisfies RouteConfig;
